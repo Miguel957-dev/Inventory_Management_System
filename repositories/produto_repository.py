@@ -27,7 +27,7 @@ class Historico:
         finally:
             conexao.close()
 
-    def salvar(self, movimentaçao: Movimentaçao):
+    def salvar_movimentacao(self, movimentaçao: Movimentaçao):
         conexao = sqlite3.connect(self.db_path)
         cursor = conexao.cursor()
         
@@ -39,6 +39,21 @@ class Historico:
 
         conexao.commit()
         conexao.close()
+
+    def salvar_produto(self, produto: Produto):
+        conexao = sqlite3.connect(self.db_path)
+        cursor = conexao.cursor()
+
+        dados_do_produto = (
+            produto.nome, produto.descriçao, produto._preço, produto.quantidade, produto.estoque_minimo
+        )
+
+        comando_sql = "INSERT INTO produtos (nome, descricao, preco, quantidade, estoque_minimo) VALUES (?, ?, ?, ?, ?)"
+        cursor.execute(comando_sql, dados_do_produto)
+
+        conexao.commit()
+        conexao.close()
+
 
     def historico_movimentaçao(self):
        
