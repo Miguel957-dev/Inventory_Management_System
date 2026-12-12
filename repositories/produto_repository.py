@@ -51,7 +51,7 @@ class Historico:
         comando_sql = "INSERT INTO produtos (nome, descricao, preco, quantidade, estoque_minimo) VALUES (?, ?, ?, ?, ?)"
         cursor.execute(comando_sql, dados_do_produto)
 
-        conexao.commit()
+        conexao.commit()                         
         conexao.close()
 
 
